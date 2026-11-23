@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'); /* Gros titres*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); /* texte*/
+:root {
+  /* Couleurs de la marque / design */
+  --cinema-noir-profond: #0D0D0D;  /* Le fond principal de la page */
+  --cinema-gris-carte: #1A1A1A;    /* Pour mes blocs, cartes de films, menus */
+  --cinema-or-accent: #FFC72C;     /* Le jaune doré pour mes boutons "Réserver" */
+
+  /* Textes */
+  --texte-clair: #FFFFFF;          /* Pour les titres et textes principaux */
+  --texte-secondaire: #9A9A9A;     /* Pour les sous-titres, genres, durées */
+  --texte-sur-or: #000000;         /* Le texte dans mon bouton doré */
+
+  /* Fonds d'écran et surfaces */
+  --fond-page: #0D0D0D;            /* Fond global du site */
+  --fond-carte: #1A1A1A;           /* Fond des fiches films */
+  --fond-profond: #050505;         /* Pour le footer ou la barre de navigation */
+
+  /* Bordures */
+  --bordure-discrete: #2A2A2A;     /* Pour séparer subtilement tes blocs */
+}
+
+body{
+    background-color: var(--cinema-noir-profond);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    color: var(--texte-clair);
+}
+.contenu-principal{
+    flex: 1;
+}
+    /*<!-- ========================================== -->
+    <!--                 NAVBAR                     -->
+    <!-- ========================================== -->*/
+nav{
+    background: radial-gradient(28% 46% at 49% 52%, rgba(255, 255, 255, 0.05) 0%, transparent 100%), #1a1a1a;
+    position: fixed;
+    z-index: 99;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 8px;
+    font-size: 14px;
+    line-height: 14px;
+}
+nav ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+nav li{
+    padding: 10px;
+    flex: 1;
+    text-align: center;
+}
+nav a {
+    color: var(--texte-clair);
+    font-family: 'Bebas Neue', sans-serif;
+    text-decoration: none;
+}
+.nav__hr, nav p{
+    display: none;
+}
+span{
+    color: var(--cinema-or-accent);
+    font-family: 'Bebas Neue', sans-serif;
+
+}
+
+    /*<!-- ========================================== -->
+    <!--                 FOOTER                       -->
+    <!-- ========================================== -->*/
+
+footer p, nav p{
+    color: var(--texte-clair);
+}
+footer span, nav span{
+    color: var(--cinema-or-accent);
+    font-family: 'Bebas Neue', sans-serif;
+}
+footer p{
+    text-align: left;
+}
+.footer__contenu{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+.footer__liens a {
+    color: var(--texte-clair);
+    font-family: 'Bebas Neue', sans-serif;
+    text-decoration: none;
+    display: flex;
+    gap: 15px;
+}
+
+@media (min-width: 1080px) {
+    nav{
+        position: relative;
+        background: var(--cinema-noir-profond);
+    }
+    .nav__hr{
+        display:block;
+    }
+    nav a :hover, .footer__liens a:hover{
+        color: var(--texte-secondaire);
+        scale: 1.05;
+    }
+    nav p {
+        display: block;
+        font-size: 20px;
+        align-content: center;
+        margin-left: 5px;
+        
+    }
+}
