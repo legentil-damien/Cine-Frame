@@ -2,14 +2,17 @@ const search = document.getElementById("search");
 const results = document.getElementById("results");
 const loadMore = document.getElementById("load-more");
 let page = 1;
+let timer;
 
 
 search.addEventListener("input",async function(){
-
     //On vide les résultats pour être sûr que la page soit vierge.
     results.textContent = "";
     page = 1;
-    chargerFilms();
+    loadMore.disabled = true;
+    //On annule la requête lorsqu'on tape une nouvelle lettre, puis on relance le délai de 300 ms
+    clearTimeout(timer);
+    timer= setTimeout(chargerFilms, 350);
     
 });
 //On passe à la page suivante quand on clique sur le bouton
