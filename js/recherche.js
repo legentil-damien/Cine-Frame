@@ -60,22 +60,28 @@ async function chargerFilms() {
 
             // On parcourt le tableau de recherche
             for (let i = 0 ; i < data.Search.length ; i ++){
+                const carte = document.createElement("article");
+                carte.classList.add("carte-film");
                 // affiche chaque titre de film
                 const title = document.createElement("p"); 
                 title.textContent = data.Search[i].Title;
-                results.appendChild(title)
+                carte.appendChild(title)
 
                 // affiche l'image de chaque films
                 const affiche = document.createElement("img");
+                affiche.classList.add("affiche");
                 affiche.src = data.Search[i].Poster;
                 affiche.alt = `Affiche du film ${data.Search[i].Title}`;
-                results.appendChild(affiche);
+                carte.appendChild(affiche);
 
                 //Affiche "en savoir plus" de chaque film avec son propre ID.
                 const lien = document.createElement("a"); 
                 lien.textContent = "En savoir plus";
                 lien.href = (`./movie.html?id=${data.Search[i].imdbID}`)
-                results.appendChild(lien);
+                carte.appendChild(lien);
+
+                //Affiche la carte avec toute les infos
+                results.appendChild(carte)
             }
         } else {
             console.log(`Erreur: ${data.Error}`)
