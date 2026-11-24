@@ -2,3 +2,48 @@
     border-color: var(--cinema-or-accent);
     border-radius: 10px;
 }
+
+.carte-film{
+    background-color: var(--fond-carte);
+    padding: 16px;
+    border-radius: 12px;
+    gap: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.affiche {
+    border-radius: 15px;
+    max-width: 100%;
+    height: auto;
+}
+
+#results{
+    display: grid;
+    gap: 16px;
+    margin: 10px;
+}
+
+.carte-film p{
+    text-align: center;
+}
+
+.carte-film a{
+    text-align: center;
+    color: var(--cinema-or-accent);
+    border-radius: 5px;
+}
+
+.carte-film a:hover{
+    font-style: italic;
+    scale: 1.05;
+}
+.carte-film a:focus-visible{
+    outline: 2px solid var(--cinema-or-accent);
+}
+
+@media (min-width: 1080px) {
+    #results{
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
