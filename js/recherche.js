@@ -1,6 +1,7 @@
 const search = document.getElementById("search");
 const results = document.getElementById("results");
 const loadMore = document.getElementById("load-more");
+const message = document.getElementById("message");
 let page = 1;
 let timer;
 
@@ -8,9 +9,10 @@ let timer;
 search.addEventListener("input",async function(){
     //On vide les résultats pour être sûr que la page soit vierge.
     results.textContent = "";
+    message.textContent="";
     page = 1;
     loadMore.disabled = true;
-    //On annule la requête lorsqu'on tape une nouvelle lettre, puis on relance le délai de 300 ms
+    //On annule le delai lorsqu'on tape une nouvelle lettre, puis on relance le délai de 300 ms
     clearTimeout(timer);
     timer= setTimeout(chargerFilms, 350);
     
@@ -84,10 +86,13 @@ async function chargerFilms() {
                 results.appendChild(carte)
             }
         } else {
-            console.log(`Erreur: ${data.Error}`)
+           message.textContent = `Erreur: ${data.Error}`;
         }
     } catch(error){
         console.error(error)
+        if (query === search.value.trim()){
+            message.textContent = `Impossible de charger des films. Réessaie dans un instant.`
+        }
     } finally{
         if (query === search.value.trim()){
             loadMore.disabled = !resteDesPages;
