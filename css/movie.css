@@ -1,0 +1,31 @@
+#film-details{
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 20px;
+}
+#film-details p {
+    text-align: left ;
+    line-height: 1.6;
+}
+#film-details img{
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+#film-details[hidden]{
+    display: none;
+}
+
+@media (min-width: 1080px) {
+    #film-details{
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+    #film-title{
+        grid-column: 1/-1;
+    }
+}
