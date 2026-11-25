@@ -12,6 +12,8 @@
     max-width: 100%;
     height: auto;
     border-radius: 5px;
+    border-style: solid;
+    border-color: var(--cinema-or-accent);
 }
 
 #film-details[hidden]{

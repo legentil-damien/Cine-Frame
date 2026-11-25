@@ -51,7 +51,7 @@ async function chargerFilm() {
                 data.Ratings.forEach(function(note){
                 filmNote.textContent += `${note.Source} : ${note.Value} | `;
             });}
-            if (data.Released === "N/A"){
+            if (!data.Released || data.Released === "N/A"){
                 filmDate.textContent = "Date non disponible"
             } else {
                 // On récup la date dans le JSON
