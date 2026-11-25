@@ -1,18 +1,26 @@
+// On recup les eelements du ficheir HTML
 const tendancesResults = document.getElementById("tendances-results");
+const chargerPlusTendance = document.getElementById("charger-plus-tendances");
+// On crée un tableau avec l'id de 6 films
 const filmsTendances = ["tt42826707","tt43622004","tt41592086","tt11995650","tt7526136","tt34385689"];
+let prochainIndex = 0;
 
 async function chargerTendances() {
+    chargerPlusTendance.disabled = true;
     const limiteAffiche = 3;
-    for (let i= 0; i < limiteAffiche; i++){
+    const fin = Math.min(prochainIndex + limiteAffiche, filmsTendances.length)
+    for (let i= prochainIndex; i < fin; i++){
         const filmId = filmsTendances[i];
-    
         try{
+            //On construit l'URL avec la clé api,l'ID du fil et une petite description.
             const url = `https://www.omdbapi.com/?apikey=${api_key}&i=${filmId}&plot=short`;
             const response = await fetch (url);
             if (!response.ok){
                 throw new Error(`Erreur HTTP : ${response.status}`);
             }
+            //On convertit la réponse en JSON
             const data = await response.json();
+            //Si la réponse est true, alors on crée et affiche les différents éléments
             if (data.Response === "True"){
                 const carte = document.createElement("article");
                 carte.classList.add("carte-film");
@@ -44,6 +52,12 @@ async function chargerTendances() {
             console.error(error)
         }
     }
+     prochainIndex = fin;
+     chargerPlusTendance.disabled = prochainIndex>=filmsTendances.length;
 }
+
+chargerPlusTendance.addEventListener("click", function(){
+    chargerTendances();
+})
 
 chargerTendances();
