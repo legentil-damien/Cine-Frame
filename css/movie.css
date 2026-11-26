@@ -20,6 +20,15 @@
     display: none;
 }
 
+#bande-annonce{
+    color: var(--cinema-or-accent);
+}
+
+#bande-annonce:hover{
+    font-style: italic;
+}
+
+
 @media (min-width: 1080px) {
     #film-details{
         display: grid;

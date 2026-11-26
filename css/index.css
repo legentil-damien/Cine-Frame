@@ -18,6 +18,7 @@ span{
     border-radius: 25px;
     margin: 15px;
     justify-self: center;
+    color: var(--texte-sur-or);
 }
 #charger-plus-tendances:hover{
     scale: 1.03;
