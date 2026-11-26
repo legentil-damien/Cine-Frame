@@ -69,6 +69,7 @@ async function chargerTendances() {
 
 chargerPlusTendance.addEventListener("click", function(){
     chargerTendances();
+    chargerPlusTendance.hidden = true;
 })
 
 chargerTendances();

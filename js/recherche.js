@@ -5,6 +5,8 @@ const message = document.getElementById("message");
 let page = 1;
 let timer;
 
+loadMore.hidden = true;
+
 
 search.addEventListener("input",async function(){
     //On vide les résultats pour être sûr que la page soit vierge.
@@ -12,7 +14,7 @@ search.addEventListener("input",async function(){
     message.textContent="";
     page = 1;
     loadMore.disabled = true;
-    //On annule le delai lorsqu'on tape une nouvelle lettre, puis on relance le délai de 300 ms
+    //On annule le delai quand tape une nouvelle lettre, puis on relance le délai de 300 ms pour éviter des requêtes inutiles
     clearTimeout(timer);
     timer= setTimeout(chargerFilms, 350);
     
@@ -45,9 +47,6 @@ async function chargerFilms() {
         const response = await fetch (url);
 
         const data = await response.json();
-        if (query !== search.value.trim()){
-            return
-        }
 
         // On vérifie s'il y a du contenu dans le tableau, sinon on affiche une erreur.
         if (data.Response === "True"){
@@ -84,6 +83,9 @@ async function chargerFilms() {
 
                 //Affiche la carte avec toute les infos
                 results.appendChild(carte)
+
+                //On affiche le bouton 
+                loadMore.hidden = false;
             }
         } else {
            message.textContent = `Erreur: ${data.Error}`;

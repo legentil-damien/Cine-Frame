@@ -2,6 +2,7 @@
     border-color: var(--cinema-or-accent);
     border-radius: 10px;
     justify-self: center;
+    padding: 5px 100px;
 }
 #label{
     justify-self: center;
@@ -24,6 +25,7 @@
     border-radius: 25px;
     margin: 15px;
     justify-self: center;
+    color: var(--texte-sur-or);
 }
 #load-more:hover{
     scale: 1.03;

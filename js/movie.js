@@ -12,6 +12,7 @@ const filmActors = document.getElementById("film-actors");
 const message = document.getElementById("message");
 const filmDate = document.getElementById("film-date");
 const filmNote = document.getElementById("film-note");
+const bandeAnnonce = document.getElementById("bande-annonce")
 
 async function chargerFilm() {
     // Si on accède à la page sans passé par la recherche on affiche un message d'erreur.
@@ -58,6 +59,12 @@ async function chargerFilm() {
                 const dateSortie = new Date(data.Released);
                 //On affiche la date du dvd du film
                 filmDate.textContent = ` Date de sortie : ${dateSortie.toLocaleDateString("fr-FR")}`
+                //On affiche le lien de la bande annonce
+                const urlYoutube = `https://www.youtube.com/results?search_query=bande+annonce+${data.Title}`;
+                bandeAnnonce.textContent = "Voir la bande anonce"
+                bandeAnnonce.href = urlYoutube;
+                bandeAnnonce.target = "blank_";
+
             }
         } else {
             message.textContent = data.Error;

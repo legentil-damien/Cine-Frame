@@ -1,23 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'); /* Gros titres*/
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); /* texte*/
 :root {
-  /* Couleurs de la marque / design */
-  --cinema-noir-profond: #0D0D0D;  /* Le fond principal de la page */
-  --cinema-gris-carte: #1A1A1A;    /* Pour mes blocs, cartes de films, menus */
-  --cinema-or-accent: #FFC72C;     /* Le jaune doré pour mes boutons "Réserver" */
+  --cinema-noir-profond: #0D0D0D;  
+  --cinema-gris-carte: #1A1A1A;    
+  --cinema-or-accent: #FFC72C;     
 
   /* Textes */
-  --texte-clair: #FFFFFF;          /* Pour les titres et textes principaux */
-  --texte-secondaire: #9A9A9A;     /* Pour les sous-titres, genres, durées */
-  --texte-sur-or: #000000;         /* Le texte dans mon bouton doré */
+  --texte-clair: #FFFFFF;          
+  --texte-secondaire: #9A9A9A;     
+  --texte-sur-or: #000000;         
 
   /* Fonds d'écran et surfaces */
-  --fond-page: #0D0D0D;            /* Fond global du site */
-  --fond-carte: #1A1A1A;           /* Fond des fiches films */
-  --fond-profond: #050505;         /* Pour le footer ou la barre de navigation */
+  --fond-page: #0D0D0D;           
+  --fond-carte: #1A1A1A;           
+  --fond-profond: #050505;         
 
   /* Bordures */
-  --bordure-discrete: #2A2A2A;     /* Pour séparer subtilement tes blocs */
+  --bordure-discrete: #2A2A2A; 
 }
 
 body{
