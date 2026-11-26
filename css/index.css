@@ -4,3 +4,25 @@ h1 {
 span{
     color: var(--cinema-or-accent);
 }
+
+#tendances-results{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0,300px));
+    justify-content: center;
+    gap: 16px;
+    margin: 10px;
+}
+#charger-plus-tendances{
+    background-color: var(--cinema-or-accent);
+    padding: 12px 4px;
+    border-radius: 25px;
+    margin: 15px;
+    justify-self: center;
+}
+#charger-plus-tendances:hover{
+    scale: 1.03;
+}
+
+.tendances{
+    display: grid;
+}
