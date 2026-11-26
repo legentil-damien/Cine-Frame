@@ -2,7 +2,7 @@
 const tendancesResults = document.getElementById("tendances-results");
 const chargerPlusTendance = document.getElementById("charger-plus-tendances");
 // On crée un tableau avec l'id de 6 films
-const filmsTendances = ["tt42826707","tt43622004","tt41592086","tt11995650","tt7526136","tt34385689"];
+const filmsTendances = ["tt42826707","tt27543632","tt41592086","tt11995650","tt7526136","tt34385689"];
 let prochainIndex = 0;
 
 async function chargerTendances() {
@@ -12,16 +12,27 @@ async function chargerTendances() {
     for (let i= prochainIndex; i < fin; i++){
         const filmId = filmsTendances[i];
         try{
-            //On construit l'URL avec la clé api,l'ID du fil et une petite description.
-            const url = `https://www.omdbapi.com/?apikey=${api_key}&i=${filmId}&plot=short`;
-            const response = await fetch (url);
-            if (!response.ok){
-                throw new Error(`Erreur HTTP : ${response.status}`);
+            // On,lit les données dans le cache de Session du navigateur
+            let data;
+            const cache = sessionStorage.getItem(`film-${filmId}`);
+            // Si les films sont dans le cache, alors on les affiche, sinon on lance une requête à OMDB. ça évite de lancer des requêtes pour rien et les films chargent plus vite
+            if (cache !== null){
+                data = JSON.parse(cache);
+            } else {
+
+                //On construit l'URL avec la clé api,l'ID du fil et une petite description.
+                const url = `https://www.omdbapi.com/?apikey=${api_key}&i=${filmId}&plot=short`;
+                const response = await fetch (url);
+                if (!response.ok){
+                    throw new Error(`Erreur HTTP : ${response.status}`);
+                }
+                //On convertit la réponse en JSON
+                data = await response.json();
             }
-            //On convertit la réponse en JSON
-            const data = await response.json();
             //Si la réponse est true, alors on crée et affiche les différents éléments
             if (data.Response === "True"){
+                //On enregistre les films dans le cache
+                sessionStorage.setItem(`film-${filmId}`, JSON.stringify(data));
                 const carte = document.createElement("article");
                 carte.classList.add("carte-film");
                 tendancesResults.appendChild(carte)
