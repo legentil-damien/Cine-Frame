@@ -1,47 +1,33 @@
 #search{
     border-color: var(--cinema-or-accent);
     border-radius: 10px;
+    justify-self: center;
 }
-
-.carte-film{
-    background-color: var(--fond-carte);
-    padding: 16px;
-    border-radius: 12px;
-    gap: 15px;
-    display: flex;
-    flex-direction: column;
-}
-
-.affiche {
-    border-radius: 15px;
-    max-width: 100%;
-    height: auto;
+#label{
+    justify-self: center;
 }
 
 #results{
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0,300px));
+    justify-content: center;
     gap: 16px;
     margin: 10px;
 }
-
-.carte-film p{
-    text-align: center;
+#section{
+    display: grid;
 }
 
-.carte-film a{
-    text-align: center;
-    color: var(--cinema-or-accent);
-    border-radius: 5px;
+#load-more{
+    background-color: var(--cinema-or-accent);
+    padding: 12px 4px;
+    border-radius: 25px;
+    margin: 15px;
+    justify-self: center;
 }
-
-.carte-film a:hover{
-    font-style: italic;
-    scale: 1.05;
+#load-more:hover{
+    scale: 1.03;
 }
-.carte-film a:focus-visible{
-    outline: 2px solid var(--cinema-or-accent);
-}
-
 @media (min-width: 1080px) {
     #results{
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
