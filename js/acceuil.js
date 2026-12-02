@@ -15,7 +15,9 @@ async function chargerTendances() {
             // On,lit les données dans le cache de Session du navigateur
             let data;
             const cache = sessionStorage.getItem(`film-${filmId}`);
-            // Si les films sont dans le cache, alors on les affiche, sinon on lance une requête à OMDB. ça évite de lancer des requêtes pour rien et les films chargent plus vite
+            // Si les films sont dans le cache, alors on les affiche,
+            // sinon on lance une requête à OMDB. ça évite de lancer des requêtes 
+            // pour rien et les films chargent plus vite
             if (cache !== null){
                 data = JSON.parse(cache);
             } else {

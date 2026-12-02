@@ -10,15 +10,16 @@
     <script src="../js/script.js" defer></script>
     <script src="../js/config.local.js" defer></script>
     <script src="../js/recherche.js" defer></script>
-    <link rel="icon" type="image/svg" sizes="32x32" href="assets/clapperboard-open-play-outline.svg">
+    <link rel="icon" type="image/svg" sizes="32x32" href="/assets/clapperboard-open-play-outline.svg">
     <title>CinéFrame | Recherche</title>
 </head>
 <body>
     <main class="contenu-principal">
         <div id="navbar-container"></div>
         <section id="section">
+            <h1 id="h1__search">Ciné<span>Frame</span> vous permet de rechercher n'importe quel film ! </h1>
             <label for="search" id="label">Chercher un <span>film</span> :</label>
-            <input type="text" id="search">
+            <input type="text" id="search" placeholder="Nom du film en anglais">
             <p id="message" role="status"></p>
             <div id="results"></div>
             <button id="load-more" type="button">Charger Plus</button>
