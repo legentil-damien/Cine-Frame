@@ -30,6 +30,9 @@
 #load-more:hover{
     scale: 1.03;
 }
+#h1__search{
+    text-align: center;
+}
 @media (min-width: 1080px) {
     #results{
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

@@ -27,3 +27,6 @@ span{
 .tendances{
     display: grid;
 }
+.tendances #h2__index{
+    text-align: center;
+}
