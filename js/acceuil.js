@@ -57,7 +57,6 @@ async function chargerTendances() {
                 lien.textContent = "En savoir plus";
                 lien.href = (`html/movie.html?id=${data.imdbID}`)
                 carte.appendChild(lien);
-                console.log(data);
             }else {
                 console.log(data.Error)
             }

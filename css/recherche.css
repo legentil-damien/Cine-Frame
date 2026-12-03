@@ -2,7 +2,10 @@
     border-color: var(--cinema-or-accent);
     border-radius: 10px;
     justify-self: center;
-    padding: 5px 100px;
+    padding: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-sizing: border-box;
 }
 #label{
     justify-self: center;

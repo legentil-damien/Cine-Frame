@@ -32,7 +32,6 @@ async function chargerFilm() {
         //On converti les données en JSON
         const data = await response.json();
         if (data.Response === "True"){
-            console.log(data);
             //On affiche le titre du film
             filmTitle.textContent = data.Title;
             //On affiche le poster du film
